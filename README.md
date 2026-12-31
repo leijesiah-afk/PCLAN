@@ -2,15 +2,13 @@
 
 little moments, big memories ♡
 
-## Put it online
+## Put it online with Vercel
 
-You need a free Cloudflare account and [Node.js](https://nodejs.org) 22 or newer. In this folder, run:
+1. In Vercel, import this repository as a new project. Keep the settings it suggests.
+2. In the project, open **Storage** and create a **Blob** store with **private** access, connected to this project.
+3. Redeploy once so the app can see the new storage.
 
-    npx wrangler deploy
-
-It asks you to sign in the first time, creates the photo storage, and prints your booth's web address. QR codes from that address open on any phone, with no account.
-
-To try it on your own computer first: `npx wrangler dev`, then open http://localhost:8787. A phone can't reach that address, so test scanning after you deploy.
+Cloudflare also works: run `npx wrangler deploy` in this folder (it uses `worker.js` and `wrangler.jsonc`).
 
 ## Change the strip design
 
@@ -28,8 +26,9 @@ The current design is `public/strip-new-year-2027.jpg`. To swap it, add your pic
 | `public/js/strip.js` | draws photos into the design |
 | `public/js/share.js` | uploads, QR code, downloads |
 | `public/js/app.js` | moves between screens |
-| `worker.js` | temporary photo storage |
+| `api/`, `lib/` | temporary photo storage on Vercel |
+| `worker.js`, `wrangler.jsonc` | the same storage for Cloudflare |
 
 ## Privacy
 
-Every finished strip is uploaded so its QR code can work. Anyone with a strip's link can open it. Links are long and random, and strips are deleted after 7 days (`KEEP_SECONDS` in `worker.js`).
+Every finished strip is uploaded so its QR code can work. Anyone with a strip's link can open it. Links are long and random. They stop working after 7 days (`KEEP_MS` in `lib/strips.js`), and a daily clean-up deletes the photos.
