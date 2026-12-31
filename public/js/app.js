@@ -34,7 +34,20 @@ function resetShots() {
   $('hint').textContent = `three photos, ${COUNTDOWN_SECONDS} seconds each. get cozy!`;
 }
 
-function ready(on) { $('take').disabled = !on; $('flip').disabled = !on; }
+function ready(on) { for (const id of ['take', 'flip', 'mirror']) $(id).disabled = !on; }
+
+/* mirror: remembered on this device */
+try { Object.assign(camera.mirror, JSON.parse(localStorage.getItem('booth-mirror'))); } catch {}
+function showMirror() {
+  $('mirror').hidden = false;
+  $('mirror').textContent = `MIRROR: ${camera.mirrored ? 'ON' : 'OFF'}`;
+  $('mirror').setAttribute('aria-pressed', camera.mirrored);
+}
+function toggleMirror() {
+  camera.setMirror(!camera.mirrored);
+  showMirror();
+  try { localStorage.setItem('booth-mirror', JSON.stringify(camera.mirror)); } catch {}
+}
 
 // claude.ai reloads the page after "allow camera"; remember to come back here.
 const remember = (on) => { try { on ? sessionStorage.setItem('booth-opening', Date.now()) : sessionStorage.removeItem('booth-opening'); } catch {} };
@@ -46,6 +59,7 @@ async function openCamera(action = () => camera.start()) {
   resetShots();
   ready(false);
   $('flip').hidden = true;
+  $('mirror').hidden = true;
   notice('waking up the camera… say yes if your browser asks!');
   try {
     await action();
@@ -54,6 +68,7 @@ async function openCamera(action = () => camera.start()) {
     const cams = await camera.list().catch(() => []);
     if (mine !== session) return;
     $('flip').hidden = cams.length < 2;
+    showMirror();
     notice('');
     ready(true);
     $('take').focus({ preventScroll: true });
@@ -188,6 +203,7 @@ $('start').onclick = begin;
 $('retry').onclick = begin;
 $('retake').onclick = begin;
 $('take').onclick = takeThree;
+$('mirror').onclick = toggleMirror;
 $('flip').onclick = () => openCamera(() => camera.flip());
 $('download').onclick = () => save(strip, $('save-note'));
 $('qr-retry').onclick = makeQR;

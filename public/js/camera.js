@@ -6,6 +6,9 @@ export class Camera {
     this.facing = 'user';
     this.deviceId = null;
     this.onEnded = () => {};
+    // Selfie view starts mirrored, like a real booth. A back camera does not.
+    this.mirror = { front: true, back: false };
+    this.side = 'front';
   }
 
   async start() {
@@ -19,11 +22,18 @@ export class Camera {
     this.stream = stream;
     const track = stream.getVideoTracks()[0];
     track.addEventListener('ended', () => { if (this.stream === stream) this.onEnded(); });
-    // Selfie view is mirrored, like a real booth. A back camera is not.
-    this.mirrored = track.getSettings().facingMode !== 'environment';
-    this.video.classList.toggle('mirror', this.mirrored);
+    this.side = track.getSettings().facingMode === 'environment' ? 'back' : 'front';
+    this.setMirror(this.mirrored);
     this.video.srcObject = stream;
     await this.video.play();
+  }
+
+  get mirrored() { return this.mirror[this.side]; }
+
+  // Changes the live view and the photos together, so they always match.
+  setMirror(on) {
+    this.mirror[this.side] = on;
+    this.video.classList.toggle('mirror', on);
   }
 
   stop() {
