@@ -29,11 +29,11 @@ h1,h2,h3,.brand,.count,.btn{font-family:Fredoka,Urbanist,ui-rounded,sans-serif;f
 body:has(#welcome:not([hidden])) .sky img{opacity:1}
 
 .btn{min-height:50px;padding:12px 24px;border:2px solid var(--soft);border-radius:12px;background:var(--ink);color:var(--white);font-size:17px;line-height:1.2;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s var(--out)}
-.btn:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+@media(hover:hover){.btn:hover{background:var(--white);border-color:var(--white);color:var(--ink)}}
 .btn.main{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.btn.main:hover{background:#ffdb86;border-color:#ffdb86}
+@media(hover:hover){.btn.main:hover{background:#ffdb86;border-color:#ffdb86}}
 .btn.quiet{background:none;border-color:transparent;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--teal)}
-.btn.quiet:hover{color:var(--teal)}
+@media(hover:hover){.btn.quiet:hover{color:var(--teal)}}
 .btn.small{min-height:44px;font-size:15px;padding:9px 14px}
 .btn:active{transform:scale(.97)}
 .btn:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
@@ -70,7 +70,7 @@ video.mirror{transform:scaleX(-1)}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .flash.on{animation:flash .5s ease-out}
 @keyframes flash{0%,20%{opacity:1}100%{opacity:0}}
-#flip{position:absolute;right:12px;bottom:12px}
+.tools{position:absolute;right:12px;bottom:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .notice{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;background:var(--ink);overflow:auto}
 .notice p{max-width:36em}
 .notice:not(.on){display:none}

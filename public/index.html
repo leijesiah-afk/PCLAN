@@ -33,7 +33,10 @@
       <video id="video" playsinline muted></video>
       <div id="count" class="count" aria-live="assertive"></div>
       <div id="flash" class="flash"></div>
-      <button id="flip" class="btn small" hidden>FLIP CAMERA</button>
+      <div class="tools">
+        <button id="mirror" class="btn small" aria-pressed="true" hidden>MIRROR: ON</button>
+        <button id="flip" class="btn small" hidden>FLIP CAMERA</button>
+      </div>
       <div id="notice" class="notice" role="status"><p id="notice-text"></p><button id="retry" class="btn main" hidden>TRY AGAIN</button></div>
     </div>
     <ol id="shots" class="shots" aria-label="Photos taken"><li></li><li></li><li></li></ol>
