@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pareja Clan Photobooth</title>
+<meta name="claude:search" content="A cozy family photobooth web app. It opens the device camera, counts down, takes three photos in a row and lays them out on a vertical photostrip to download or open on a phone by QR code. New Year look in midnight blue and gold, with fireworks and a large sample strip on the welcome screen. Also called a photo booth, selfie booth or photo strip maker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><img class="fw-left" src="art/fireworks-left.webp" alt=""><img class="fw-right" src="art/fireworks-right.webp" alt=""><img class="gr-left" src="art/ground-left.webp" alt=""><img class="gr-right" src="art/ground-right.webp" alt=""></div>
+
+<!-- 1. Welcome -->
+<section class="screen" id="welcome">
+  <div class="hello">
+    <h1><img src="art/pareja-clan.webp" width="721" height="458" alt="PAREJA CLAN"> PHOTOBOOTH</h1>
+    <p class="tagline">little moments, big memories ♡</p>
+    <p>welcome to our little photobooth!</p>
+    <button class="btn main" id="start">START PHOTOBOOTH</button>
+  </div>
+  <div class="preview" aria-hidden="true">
+    <img src="strip-new-year-2027.jpg" width="1366" height="4098" alt="">
+    <span class="date" id="preview-date"></span>
+    <b>your</b><b>faces</b><b>here</b>
+  </div>
+</section>
+
+<!-- 2. Camera -->
+<section class="screen inside" id="camera" hidden>
+  <p class="brand"><img src="art/pareja-clan.webp" width="721" height="458" alt="PAREJA CLAN"> PHOTOBOOTH</p>
+  <div class="booth">
+    <div class="viewfinder">
+      <video id="video" playsinline muted></video>
+      <div id="count" class="count" aria-live="assertive"></div>
+      <div id="flash" class="flash"></div>
+      <button id="flip" class="btn small" hidden>FLIP CAMERA</button>
+      <div id="notice" class="notice" role="status"><p id="notice-text"></p><button id="retry" class="btn main" hidden>TRY AGAIN</button></div>
+    </div>
+    <ol id="shots" class="shots" aria-label="Photos taken"><li></li><li></li><li></li></ol>
+  </div>
+  <p id="hint" class="hint">three photos, three seconds each. get cozy!</p>
+  <div class="row">
+    <button class="btn main" id="take" disabled>TAKE PHOTO</button>
+    <button class="btn quiet" data-home>START OVER</button>
+  </div>
+</section>
+
+<!-- 3. Finished strip -->
+<section class="screen inside" id="result" hidden>
+  <p class="brand"><img src="art/pareja-clan.webp" width="721" height="458" alt="PAREJA CLAN"> PHOTOBOOTH</p>
+  <div class="album">
+    <figure class="print"><img id="strip" alt="Your finished photostrip with three photos"></figure>
+    <div class="side">
+      <h2>here's your strip!</h2>
+      <div class="row">
+        <button class="btn main" id="download">DOWNLOAD PHOTO</button>
+        <button class="btn" id="retake">RETAKE</button>
+        <button class="btn quiet" data-home>START OVER</button>
+      </div>
+      <p id="save-note" class="hint" role="status"></p>
+      <div class="qr-card">
+        <h3>SCAN TO DOWNLOAD</h3>
+        <div id="qr" class="qr"></div>
+        <p id="qr-note" role="status"></p>
+        <button class="btn small" id="qr-retry" hidden>TRY AGAIN</button>
+        <p id="qr-foot" class="fine"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. What a phone sees after scanning -->
+<section class="screen inside" id="phone" hidden>
+  <p class="brand"><img src="art/pareja-clan.webp" width="721" height="458" alt="PAREJA CLAN"> PHOTOBOOTH</p>
+  <p class="tagline">little moments, big memories ♡</p>
+  <figure class="print"><img id="phone-strip" alt="Your photostrip"></figure>
+  <button class="btn main" id="phone-download" hidden>DOWNLOAD</button>
+  <p id="phone-note" class="hint" role="status">finding your strip…</p>
+</section>
+
+<script src="js/vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
